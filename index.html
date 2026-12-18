@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Deutsch mit Abanoub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#141414;--mute:#6a665f;--line:#e2dfd8;--red:#d00000;--gold:#ffce00;--ok:#1b8a4e;--der:#1e5fd0;--die:#d00000;--das:#1b8a4e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding-bottom:84px}
+header{background:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 12px;text-align:center;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(#141414 0 33%,#d00000 33% 66%,#ffce00 66%)}
+header b{font-size:20px;display:block;direction:ltr}header small{color:var(--mute);direction:ltr;display:block}
+main{max-width:520px;margin:0 auto;padding:14px}
+h2{margin:6px 0 4px;font-size:22px}h3{margin:16px 0 6px}
+.sub{color:var(--mute);margin:0 0 12px}
+button{font:inherit;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--ink);color:#fff;border-color:var(--ink);width:100%;margin-top:10px}
+.alt{background:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.l,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.wl{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.de{font-size:24px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
+.sp,.st{padding:4px 10px;font-size:18px}
+.exs{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:8px 4px}.stats b{display:block;font-size:22px}.stats small{color:var(--mute)}
+.sc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.sc button{padding:14px}
+.bd{display:flex;flex-wrap:wrap;gap:6px}.bd span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:14px}.bd .lock{opacity:.35}
+.badge{border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:14px}.badge.ok{background:#e6f5ec;color:var(--ok)}
+.q{font-size:26px;font-weight:800;text-align:center;margin:16px 0;line-height:1.4}.q.l{direction:ltr;display:block}
+.c{text-align:center}
+.opt{display:block;width:100%;margin-bottom:10px;font-size:19px;text-align:center}.opt.l{direction:ltr}
+.opt.ok{border-color:var(--ok);background:#e6f5ec}.opt.no{border-color:var(--red);background:#fde8e8}
+.ex{border-radius:12px;padding:10px;margin:10px 0}.ex.g{background:#e6f5ec}.ex.b{background:#fde8e8}
+.big{font-size:60px;font-weight:800;text-align:center;margin-top:16px}
+.br2{display:flex;gap:8px;margin-top:12px}.br2 button{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{min-height:72px;font-size:16px;padding:6px}.mc.up{background:#fff7d6;border-color:var(--gold)}.mc.d{background:#e6f5ec;border-color:var(--ok)}.mc.l{direction:ltr}
+.in{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:12px;font:inherit;margin-bottom:8px;background:#fff}
+#tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs button{flex:1;border:0;border-radius:0;background:transparent;font-size:12px;padding:8px 2px;color:var(--mute)}#tabs button span{display:block;font-size:20px}#tabs .on{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><b>Deutsch mit Abanoub</b><small>Lerne Deutsch!</small></header>
+<main id="app"></main>
+<nav id="tabs">
+<button data-a="go" data-v="home"><span>🏠</span>الرئيسية</button>
+<button data-a="go" data-v="lessons"><span>📚</span>الدروس</button>
+<button data-a="go" data-v="review"><span>🔁</span>مراجعة</button>
+<button data-a="go" data-v="games"><span>🎮</span>ألعاب</button>
+<button data-a="go" data-v="dict"><span>📖</span>القاموس</button>
+</nav>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
